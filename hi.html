@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shadow Proxy Viewer</title>
+  <style>
+    body {
+      font-family: monospace;
+      background: #0f172a;
+      color: #e2e8f0;
+      margin: 0;
+      padding: 0;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    header {
+      background: #1e293b;
+      padding: 10px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    input {
+      flex: 1;
+      padding: 8px;
+      border-radius: 6px;
+      border: none;
+      outline: none;
+    }
+    button {
+      padding: 8px 14px;
+      background: #3b82f6;
+      border: none;
+      color: white;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    iframe {
+      flex: 1;
+      border: none;
+      width: 100%;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <input id="urlInput" type="text" placeholder="Enter a website (https://...)" />
+    <button id="goBtn">Go</button>
+  </header>
+  <iframe id="viewer" sandbox="allow-scripts allow-same-origin"></iframe>
+
+  <script>
+    const input = document.getElementById('urlInput');
+    const viewer = document.getElementById('viewer');
+    const goBtn = document.getElementById('goBtn');
+
+    goBtn.onclick = () => {
+      const url = input.value.trim();
+      if (!url.startsWith('http')) return alert('Please enter a valid https:// URL');
+      const proxyUrl = `https://api.allorigins.win/raw?url=${encodeURIComponent(url)}`;
+      viewer.src = proxyUrl;
+    };
+  </script>
+</body>
+</html>
